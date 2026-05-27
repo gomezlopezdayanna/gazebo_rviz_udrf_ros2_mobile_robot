@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="udrffinnnnnalllll">
+
+  <!-- Dummy root link (KDL no soporta inercia en el root link) -->
+  <link name="base_footprint"/>
+
+  <joint name="base_footprint_to_base" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="0.011824 -0.001438 -0.021927"
+        rpy="0 0 0" />
+      <mass
+        value="0.23746" />
+      <inertia
+        ixx="0.0003439"
+        ixy="-9.6021E-07"
+        ixz="-2.9661E-07"
+        iyy="0.00051987"
+        iyz="2.6495E-07"
+        izz="0.00064968" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://my_robot_description/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://my_robot_description/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="R-I_Link">
+    <inertial>
+      <origin
+        xyz="1.9845E-15 1.2005E-06 0.0075"
+        rpy="0 0 0" />
+      <mass
+        value="0.013522" />
+      <inertia
+        ixx="1.2375E-06"
+        ixy="-1.4442E-25"
+        ixz="-2.3347E-24"
+        iyy="1.2374E-06"
+        iyz="7.1948E-25"
+        izz="1.9678E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://my_robot_description/meshes/R-I_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://my_robot_description/meshes/R-I_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="R-I_Joint"
+    type="continuous">
+    <origin
+      xyz="0.030625 0.020318 0.010634"
+      rpy="0 1.5708 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="R-I_Link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      effort="100"
+      velocity="100" />
+    <dynamics
+      damping="0.1"
+      friction="0.1" />
+  </joint>
+  <link
+    name="R-D_Link">
+    <inertial>
+      <origin
+        xyz="6.7307E-16 1.2005E-06 -0.0075"
+        rpy="0 0 0" />
+      <mass
+        value="0.013522" />
+      <inertia
+        ixx="1.2375E-06"
+        ixy="-1.455E-25"
+        ixz="-2.3435E-24"
+        iyy="1.2374E-06"
+        iyz="7.6106E-25"
+        izz="1.9678E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://my_robot_description/meshes/R-D_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://my_robot_description/meshes/R-D_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="R-D_Joint"
+    type="continuous">
+    <origin
+      xyz="-0.030875 0.020243 0.010477"
+      rpy="0 1.5708 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="R-D_Link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      effort="100"
+      velocity="100" />
+    <dynamics
+      damping="0.1"
+      friction="0.1" />
+  </joint>
+</robot>

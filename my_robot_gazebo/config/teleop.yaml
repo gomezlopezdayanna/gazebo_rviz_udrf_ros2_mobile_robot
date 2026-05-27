@@ -1,0 +1,12 @@
+# Configuración de teleoperación por teclado
+# Usado con: ros2 run teleop_twist_keyboard teleop_twist_keyboard
+# Tópico destino: /cmd_vel
+
+# Velocidades (en m/s y rad/s)
+# Ajustadas para el robot pequeño (ruedas ~21mm diámetro)
+speed: 0.1       # velocidad lineal máxima (m/s)
+turn: 0.5        # velocidad angular máxima (rad/s)
+
+# Para cambiar el tópico al lanzar:
+# ros2 run teleop_twist_keyboard teleop_twist_keyboard \
+#        --ros-args --remap cmd_vel:=/cmd_vel
