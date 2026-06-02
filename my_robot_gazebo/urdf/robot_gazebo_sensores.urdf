@@ -109,7 +109,8 @@
   </link>
 
   <joint name="R-I_Joint" type="continuous">
-    <origin xyz="0.030625 0.020318 0.010634" rpy="0 1.5708 0"/>
+    <!-- CORRECCIÓN: rueda izquierda movida al eje Y positivo para separación lateral correcta -->
+    <origin xyz="0.000000 0.030625 0.010634" rpy="0 1.5708 0"/>
     <parent link="base_link"/>
     <child  link="R-I_Link"/>
     <axis xyz="0 0 1"/>
@@ -151,7 +152,8 @@
   </link>
 
   <joint name="R-D_Joint" type="continuous">
-    <origin xyz="-0.030875 0.020243 0.010477" rpy="0 1.5708 0"/>
+    <!-- CORRECCIÓN: rueda derecha movida al eje Y negativo para separación lateral correcta -->
+    <origin xyz="0.000000 -0.030875 0.010477" rpy="0 1.5708 0"/>
     <parent link="base_link"/>
     <child  link="R-D_Link"/>
     <axis xyz="0 0 1"/>
@@ -750,8 +752,10 @@
   <gazebo>
     <plugin name="diff_drive" filename="libgazebo_ros_diff_drive.so">
       <!-- Articulaciones de las ruedas N20 -->
-      <left_joint>R-I_Joint</left_joint>
-      <right_joint>R-D_Joint</right_joint>
+      <!-- CORRECCIÓN: left/right intercambiados para que con spawn yaw=+90°
+           angular.z > 0 (j) = izquierda del usuario y angular.z < 0 (l) = derecha del usuario -->
+      <left_joint>R-D_Joint</left_joint>
+      <right_joint>R-I_Joint</right_joint>
 
       <!-- Geometría (del plano técnico Assem2) -->
       <wheel_separation>0.061</wheel_separation>   <!-- separación entre ruedas N20 -->
